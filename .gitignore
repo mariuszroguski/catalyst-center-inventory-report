@@ -1,3 +1,6 @@
 inventory_report.json
+inventory_report.csv
+inventory_summary.md
+*_backup.py
 __pycache__/
 *.pyc

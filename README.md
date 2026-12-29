@@ -1,78 +1,49 @@
-\# Cisco Catalyst Center DevNet Inventory Report
+# Cisco Catalyst Center Inventory Health Report
 
+A read-only Python automation project that retrieves device inventory from the Cisco DevNet Catalyst Center Always On sandbox and creates local reports.
 
+## Purpose
 
-A read-only Python automation project that connects to the Cisco DevNet Catalyst Center Always On sandbox and creates a local device-inventory report.
+This project demonstrates a safe network-automation workflow:
 
+1. Prompt for Cisco DevNet sandbox credentials at runtime.
+2. Request a temporary Catalyst Center API authentication token.
+3. Retrieve the Catalyst Center device count.
+4. Retrieve device inventory details.
+5. Create a CSV inventory report and a Markdown summary.
+6. Show reachable and unreachable device totals.
 
+The project is intentionally read-only. It does not create, modify, or delete Catalyst Center configuration.
 
-\## What it does
+## What the script reports
 
+For each device, the report includes:
 
+- Hostname
+- Management IP address
+- Platform or model
+- Software version
+- Reachability status
 
-1\. Prompts for the sandbox username and password while it runs.
+The Markdown summary also includes:
 
-2\. Requests a temporary access token from Catalyst Center.
+- Total devices reported by Catalyst Center
+- Device records retrieved
+- Reachable-device total
+- Unreachable-device total
+- Unknown-reachability total
 
-3\. Reads the device inventory through Cisco's API.
+## Requirements
 
-4\. Creates a local `inventory\_report.json` file containing selected device details:
+- Python 3
+- Internet access
+- An active Cisco DevNet Catalyst Center Always On sandbox session
 
-&#x20;  - hostname
+No third-party Python packages are required.
 
-&#x20;  - management IP address
+## Run the report
 
-&#x20;  - platform
+From PowerShell in this project folder:
 
-&#x20;  - role
-
-&#x20;  - software version
-
-&#x20;  - reachability status
-
-
-
-\## Safe design
-
-
-
-\- The script is locked to the Cisco DevNet sandbox address.
-
-\- It uses read-only API requests after authentication.
-
-\- It does not save the username, password, or temporary token.
-
-\- `inventory\_report.json` is excluded from GitHub to avoid publishing raw sandbox data.
-
-\- The DevNet sandbox uses a test security certificate. The certificate exception in this script is limited to that hard-coded test environment and must not be used for company or production systems.
-
-
-
-\## Validation performed
-
-
-
-I ran the script locally in Windows PowerShell against the Cisco DevNet Catalyst Center Always On sandbox.
-
-
-
-Result: the API returned 4 device records and the script created the local inventory report. Sandbox data can change, so the count may differ on a later run.
-
-
-
-\## Run locally
-
-
-
-Python is the only requirement; no additional package installation is needed.
-
-
-
-From the project folder, run:
-
-
-
-```text
-
-py .\\catalyst\_inventory\_report.py
-
+```powershell
+py .\catalyst_inventory_report.py
